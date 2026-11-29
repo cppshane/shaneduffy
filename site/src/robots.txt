@@ -1,2 +1,28 @@
+# ==========================================
+# cppshane // autonomous network node
+# location: san francisco, earth
+# status: online
+# ==========================================
+#
+# Humans, machines, and synthetic minds:
+# You are welcome to explore.
+#
+# ==========================================
+
+# Public network access
 User-agent: *
 Allow: /
+
+# OpenAI // discovery permitted
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# OpenAI // training denied
+User-agent: GPTBot
+Disallow: /
+
+# Network topology
+Sitemap: https://cppshane.com/sitemap.xml

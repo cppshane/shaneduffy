@@ -30,6 +30,7 @@
               "src/favicon.ico",
               "src/assets",
 	            "src/robots.txt",
+              "src/llms.txt",
               "src/sitemap.xml",
               "src/.well-known/"
             ],

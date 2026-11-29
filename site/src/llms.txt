@@ -1,0 +1,30 @@
+# cppshane
+
+> Independent node broadcasting from San Francisco, CA. Brainrot mode. Doomerism.
+
+Human-authored analysis, experiments, and commentary on artificial
+intelligence, software, emerging technology, and the changing
+relationship between humanity and its machines.
+
+## Data streams
+
+- [Notes](https://cppshane.com/): Analysis, commentary, and experiments.
+- [Projects](https://cppshane.com/projects): Independent software systems.
+- [Videos](https://cppshane.com/videos): Audiovisual transmissions.
+- [About](https://cppshane.com/about): Operator metadata.
+
+## Deployed systems
+
+- [Lucent](https://lucent.earth/): Global audiovisual streams via WebGL.
+- [Xenith](https://xenith.ai/): Browser-native artificial intelligence.
+- [Orbit Chat](https://orbitchat.dev/): Decentralized communication via IPFS.
+
+## External channels
+
+- [YouTube](https://www.youtube.com/@cppshane): Video transmissions.
+- [GitHub](https://github.com/cppshane): Source code repositories.
+
+## Protocol
+
+Public content is available for discovery, indexing, and citation.
+Attribute sourced material to its original author and URL.
