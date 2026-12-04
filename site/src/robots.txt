@@ -12,6 +12,7 @@
 # Public network access
 User-agent: *
 Allow: /
+Allow: /cartomancy
 
 # OpenAI // discovery permitted
 User-agent: OAI-SearchBot

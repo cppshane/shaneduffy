@@ -13,6 +13,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   @ViewChild("pageEnd", { static: true }) pageEnd!: ElementRef<HTMLElement>;
   mikuVisible = false;
   mikuCursorEnabled = false;
+  occult = false;
   private endObserver?: IntersectionObserver;
 
   constructor(
@@ -27,8 +28,10 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       } catch { /* The toggle still works when browser storage is unavailable. */ }
       this.document.body.classList.toggle("miku-cursor", this.mikuCursorEnabled);
     }
+    this.syncRoute(this.router.url);
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
+        this.syncRoute(event.urlAfterRedirects);
         try {
           gtag("config", "G-0V2366N6PY", {
             page_path: event.urlAfterRedirects,
@@ -38,6 +41,11 @@ export class AppComponent implements AfterViewInit, OnDestroy {
         }
       }
     });
+  }
+
+  private syncRoute(url: string) {
+    this.occult = url.split(/[?#]/)[0] === "/cartomancy";
+    this.document.body.classList.toggle("occult-page", this.occult);
   }
 
   ngAfterViewInit() {
@@ -59,6 +67,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   ngOnDestroy() {
     this.document.body.classList.remove("miku-cursor");
+    this.document.body.classList.remove("occult-page");
     this.endObserver?.disconnect();
   }
 }

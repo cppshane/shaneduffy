@@ -18,6 +18,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { ParticlesBackgroundComponent } from './components/header/particles-background/particles-background.component';
 import { NotesPostComponent } from './components/notes-post/notes-post.component';
 import { NotesComponent } from './components/notes/notes.component';
+import { CartomancyComponent } from './components/cartomancy/cartomancy.component';
 
 import { PostService } from './services/post.service';
 
@@ -31,6 +32,7 @@ import { SafePipe } from './pipes/safe.pipe';
     BlogPostComponent,
     NotesComponent,
     NotesPostComponent,
+    CartomancyComponent,
     NavComponent,
     BlogListItemComponent,
     AboutComponent,

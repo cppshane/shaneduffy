@@ -1,4 +1,4 @@
-import { Component, Inject, PLATFORM_ID } from "@angular/core";
+import { Component, Inject, Input, PLATFORM_ID } from "@angular/core";
 import { NavigationEnd, Router } from "@angular/router";
 import { isPlatformBrowser } from "@angular/common";
 import { Post } from "src/app/models/post.model";
@@ -10,6 +10,7 @@ import { PostService } from "src/app/services/post.service";
   styleUrls: ["./header.component.css"],
 })
 export class HeaderComponent {
+  @Input() showContent = true;
   particlesPaused = false;
   homeDisplayStyle = "none";
   blogPostDisplayStyle = "none";

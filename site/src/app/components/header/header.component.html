@@ -1,3 +1,4 @@
+<ng-container *ngIf="showContent">
 <div id="header-container" [class.header-is-home]="homeDisplayStyle === 'flex'">
   <app-particles-background *ngIf="homeDisplayStyle === 'flex'" [paused]="particlesPaused"></app-particles-background>
   <section id="home-header-container" [style.display]="homeDisplayStyle" aria-labelledby="home-title">
@@ -8,3 +9,4 @@
   </div>
   <div id="standard-header-container" [style.display]="standardDisplayStyle"><div class="intro-section-content content-section-container"><h1>{{ standardTitle }}</h1></div></div>
 </div>
+</ng-container>

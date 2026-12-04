@@ -19,6 +19,12 @@
   mask-image: radial-gradient(ellipse at 50% var(--grid-center-y), #000 25%, transparent 90%);
 }
 
+.site-shell.occult { background: #07060b; }
+.site-shell.occult::before { content: none; }
+.site-shell.occult > app-nav,
+.site-shell.occult > app-header,
+.site-shell.occult > .miku-peek { display: none; }
+
 .page-end { position: absolute; bottom: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
 .miku-peek {
   --miku-size: 128px;

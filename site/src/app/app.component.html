@@ -1,6 +1,6 @@
-<div class="site-shell">
-  <app-nav></app-nav>
-  <app-header></app-header>
+<div class="site-shell" [class.occult]="occult">
+  <app-nav *ngIf="!occult"></app-nav>
+  <app-header [showContent]="!occult"></app-header>
   <main id="main-content"><router-outlet></router-outlet></main>
   <div #pageEnd class="page-end" aria-hidden="true"></div>
   <button class="miku-peek" [class.miku-visible]="mikuVisible" type="button" (click)="toggleMikuCursor()"

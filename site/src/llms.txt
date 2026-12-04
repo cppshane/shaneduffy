@@ -11,6 +11,7 @@ relationship between humanity and its machines.
 - [Notes](https://cppshane.com/): Analysis, commentary, and experiments.
 - [Projects](https://cppshane.com/projects): Independent software systems.
 - [Videos](https://cppshane.com/videos): Audiovisual transmissions.
+- [Cartomancy](https://cppshane.com/cartomancy): Reading notes for a 52-card deck, with spreads and a suit-by-suit reference.
 - [About](https://cppshane.com/about): Operator metadata.
 
 ## Deployed systems

@@ -7,9 +7,11 @@ import { NotesPostComponent } from "./components/notes-post/notes-post.component
 import { NotesComponent } from "./components/notes/notes.component";
 import { ProjectsComponent } from "./components/projects/projects.component";
 import { VideosComponent } from "./components/videos/videos.component";
+import { CartomancyComponent } from "./components/cartomancy/cartomancy.component";
 
 const routes: Routes = [
   { path: "", component: HomeComponent },
+  { path: "cartomancy", component: CartomancyComponent, pathMatch: "full" },
   { path: "videos", component: VideosComponent, pathMatch: "full" },
   { path: "about", component: AboutComponent, pathMatch: "full" },
   { path: "projects", component: ProjectsComponent, pathMatch: "full" },

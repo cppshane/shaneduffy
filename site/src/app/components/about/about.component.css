@@ -1,5 +1,6 @@
 .about-content { max-width: 880px; margin: auto; padding: 24px 24px 64px; }
 .about-quote { max-width: 680px; margin: 0 0 32px; color: var(--muted); font: 12px/1.9 var(--mono); }
+.about-quote a { color: inherit; font: inherit; text-decoration: none; cursor: text; }
 .about-tree, .about-tree ul, .about-tree li, .about-tree p { font: 13px/1.8 var(--mono); list-style: none; margin: 0; padding: 0; color: var(--text); }
 .about-tree .branch { display: grid; grid-template-columns: 120px minmax(0,1fr); gap: 24px; padding: 10px 0; }
 .branch-label { display: flex; color: var(--muted); }

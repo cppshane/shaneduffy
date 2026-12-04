@@ -1,0 +1,274 @@
+<article class="grimoire" id="top">
+  <a class="skip" href="/cartomancy#weather">Skip into the book</a>
+  <header class="frontispiece">
+    <pre class="card-sketch" aria-hidden="true">                   .----------.
+               .---|          |
+           .---|   |      /\  |
+       .---|   |   |     /  \ |
+       | A |   |   |     \  / |
+       |   |   |   |      \/  |
+       |   |   |   '----------'
+       |   |   '----------'     .
+       |   '----------'        /|\
+       '----------'          .  |  .
+                          .-'   |   '-.
+                       .-'   .-"""-.   '-.
+                    .-'_____/  (@)  \_____'-. 
+                        '-. \       / .-'
+                           '-`-----'-'
+                                |</pre>
+    <h1>The 52-card oracle</h1>
+    <p>Reading notes for an ordinary deck of playing cards.</p>
+  </header>
+  <nav class="contents" aria-label="Book contents">
+    <a href="/cartomancy#weather">Weather</a><a href="/cartomancy#houses">Houses</a>
+    <a href="/cartomancy#spreads">Spreads</a><a href="/cartomancy#lexicon">Lexicon</a>
+    <a href="/cartomancy#street">Street rules</a>
+  </nav>
+  <div class="leaves">
+    <section class="block" id="weather">
+      <header class="sec">
+        <div>
+          <h2>Reading the colors</h2>
+          <p>Lay out the cards and count how many are red and how many are black. That gives you a first impression to check against the individual cards.</p>
+        </div>
+      </header>
+
+      <div class="baro">
+        <article>
+          <p class="swatch" aria-hidden="true"><span class="h">♥</span><span class="d">♦</span><span class="h">♥</span><span class="d">♦</span></p>
+          <div>
+            <h3>All red</h3>
+            <p>A favorable draw for going ahead with what you had planned.</p>
+          </div>
+        </article>
+        <article>
+          <p class="swatch" aria-hidden="true"><span class="h">♥</span><span class="d">♦</span><span class="s">♠</span><span class="h">♥</span></p>
+          <div>
+            <h3>Mostly red, one black</h3>
+            <p>Look at where the black card fell. In the middle of a timeline it may be a delay you can work around.</p>
+          </div>
+        </article>
+        <article>
+          <p class="swatch" aria-hidden="true"><span class="s">♠</span><span class="c">♣</span><span class="d">♦</span><span class="s">♠</span></p>
+          <div>
+            <h3>Mostly black, one red</h3>
+            <p>The red card suggests where help is available. A diamond might mean you can afford more time.</p>
+          </div>
+        </article>
+        <article>
+          <p class="swatch" aria-hidden="true"><span class="s">♠</span><span class="c">♣</span><span class="s">♠</span><span class="c">♣</span></p>
+          <div>
+            <h3>All black</h3>
+            <p>Expect the question to take some work. Check the suits to see what kind.</p>
+          </div>
+        </article>
+      </div>
+
+      </section>
+    <section class="block house-chapter" id="houses">
+      <h2>The four houses</h2>
+      <div class="houses">
+        <article class="house hearts">
+          <span class="glyph" aria-hidden="true">♥</span>
+          <h3>Hearts</h3>
+          <p>Family, affection, old friendships and life at home.</p>
+        </article>
+        <article class="house clubs">
+          <span class="glyph" aria-hidden="true">♣</span>
+          <h3>Clubs</h3>
+          <p>Work you put into motion, often by talking to someone. Clubs turn up around arguments as well as collaborations.</p>
+        </article>
+        <article class="house diamonds">
+          <span class="glyph" aria-hidden="true">♦</span>
+          <h3>Diamonds</h3>
+          <p>Money, property and physical resources. In a question about moving, this could be the deposit on a flat.</p>
+        </article>
+        <article class="house spades">
+          <span class="glyph" aria-hidden="true">♠</span>
+          <h3>Spades</h3>
+          <p>Decisions, separations and their consequences. Sometimes the issue is simply paperwork.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="spreads">
+      <header class="sec">
+        <div>
+          <h2>Three cards or five</h2>
+          <p>Three cards are usually enough for a single question. Five give you room to look at what led up to it or who else is involved.</p>
+        </div>
+      </header>
+
+      <div class="choice">
+        <button type="button" [attr.aria-pressed]="spread === 'razor'" (click)="choose('razor')">
+          <span class="count">3</span>
+          <span class="micro">The razor</span>
+          <p>Use three for a particular event or a choice you need to make soon.</p>
+          <p class="ask">"How will my meeting go tomorrow?"</p>
+          <p class="ask">"Why was it awkward when we met up?"</p>
+        </button>
+        <button type="button" [attr.aria-pressed]="fiveOpen" (click)="choose('panorama')">
+          <span class="count">5</span>
+          <span class="micro">The long cut</span>
+          <p>Use five when the question has a history, or when you suspect you’ve missed something.</p>
+          <p class="ask">"Why am I feeling stuck in my career?"</p>
+          <p class="ask">"How will this project unfold over the next few months?"</p>
+        </button>
+      </div>
+
+      <div class="instrument">
+        <div class="tabs" role="tablist" aria-label="How to lay the cards">
+          <button type="button" role="tab" id="tab-razor" [attr.aria-selected]="spread === 'razor'" aria-controls="stage" (click)="spread = 'razor'">Razor</button>
+          <button type="button" role="tab" id="tab-panorama" [attr.aria-selected]="spread === 'panorama'" aria-controls="stage" (click)="spread = 'panorama'">Panorama</button>
+          <button type="button" role="tab" id="tab-cross" [attr.aria-selected]="spread === 'cross'" aria-controls="stage" (click)="spread = 'cross'">Cross</button>
+        </div>
+
+        <div class="stage" id="stage" role="tabpanel" [attr.aria-labelledby]="'tab-' + spread">
+          <p class="best"><span class="micro">Best for</span>{{ meta.best }}</p>
+
+          <div class="cuts" *ngIf="spread === 'razor'" role="group" aria-label="Three-card cut">
+            <button type="button" [attr.aria-pressed]="razorCut === 'timeline'" (click)="razorCut = 'timeline'">Timeline</button>
+            <button type="button" [attr.aria-pressed]="razorCut === 'tactical'" (click)="razorCut = 'tactical'">Tactical</button>
+          </div>
+
+          <div class="stage-grid" [class.is-cross]="spread === 'cross'">
+            <div>
+              <p class="note">{{ layoutNote }}</p>
+              <ol class="hand" [class.cross]="spread === 'cross'">
+                <li *ngFor="let card of dealt" [class.core]="card.core" [style.grid-area]="card.area">
+                  <span class="n">{{ card.n }}</span>
+                  <span class="cname">{{ card.name }}</span>
+                  <span class="visually-hidden" *ngIf="card.core">Main card in this spread.</span>
+                  <span class="n ghost" aria-hidden="true">{{ card.n }}</span>
+                </li>
+              </ol>
+            </div>
+            <ol class="key">
+              <li *ngFor="let line of lines" [class.core]="line.core">
+                <span class="n">{{ line.n }}</span>
+                <div>
+                  <h3>{{ line.title }}</h3>
+                  <p class="micro">{{ line.role }}</p>
+                  <p>{{ line.text }}</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="lexicon">
+      <header class="sec">
+        <div>
+          <h2>Lexicon of the 52</h2>
+          <p>Look up an ace or number card by rank and suit. The court cards below can describe someone involved in the question or a way you might act yourself.</p>
+        </div>
+      </header>
+
+      <h3 class="micro">The pips</h3>
+      <div class="filters" role="group" aria-label="Filter by house">
+        <button type="button" *ngFor="let house of filters" [attr.data-suit]="house.id" [attr.aria-pressed]="suit === house.id" (click)="suit = house.id">
+          <span class="g" *ngIf="house.glyph" aria-hidden="true">{{ house.glyph }}</span>{{ house.label }}
+        </button>
+      </div>
+
+      <div class="ledger-scroll" tabindex="0" role="region" aria-label="Pip meanings by house, scroll horizontally" *ngIf="suit === 'all'">
+        <table class="ledger">
+          <caption class="visually-hidden">Pip meanings from ace through ten, by suit.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Archetype</th>
+              <th scope="col" class="h">♥ Hearts</th>
+              <th scope="col" class="c">♣ Clubs</th>
+              <th scope="col" class="d">♦ Diamonds</th>
+              <th scope="col" class="s">♠ Spades</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of pips">
+              <th class="rank" scope="row">{{ row.rank }}</th>
+              <td class="arch">{{ row.archetype }}</td>
+              <td>{{ row.hearts }}</td>
+              <td>{{ row.clubs }}</td>
+              <td>{{ row.diamonds }}</td>
+              <td>{{ row.spades }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ol class="solo" *ngIf="suit !== 'all'" [attr.data-suit]="suit">
+        <li *ngFor="let row of pips">
+          <span class="rank">{{ row.rank }}</span>
+          <span class="arch">{{ row.archetype }}</span>
+          <p>{{ meaning(row) }}</p>
+        </li>
+      </ol>
+
+      <h3 class="micro court-label">The court</h3>
+      <div class="court">
+        <article *ngFor="let rank of court">
+          <h3>{{ rank.name }}</h3>
+          <p class="micro">{{ rank.title }}</p>
+          <p class="blurb">{{ rank.blurb }}</p>
+          <ul>
+            <li *ngFor="let person of rank.people">
+              <span class="g" [attr.data-suit]="person.suit" aria-hidden="true">{{ person.glyph }}</span>
+              <span><span class="visually-hidden">{{ person.suit }}. </span>{{ person.text }}</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" id="street">
+      <header class="sec">
+        <div>
+          <h2>Street rules</h2>
+          <p>Before you put the cards away, check for repeated ranks and see which way the figures face.</p>
+        </div>
+      </header>
+
+      <div class="rule">
+        <h3><span class="idx">01</span> Repeated ranks</h3>
+        <p>If two cards share a rank, read them together first. Two eights, for instance, suggest news or travel even when they fall at opposite ends of the row.</p>
+        <div class="sirens">
+          <article>
+            <h3>Aces</h3>
+            <p>Something new needs attention soon.</p>
+          </article>
+          <article>
+            <h3>Eights</h3>
+            <p>A trip on short notice, or several messages arriving together.</p>
+          </article>
+          <article>
+            <h3>Tens</h3>
+            <p>A job, relationship or other commitment is coming to an end.</p>
+          </article>
+          <article>
+            <h3>Court</h3>
+            <p>With three or more court cards, ask who has a say in the outcome. A group decision reads differently from a private one.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="anomalies">
+        <article>
+          <p class="idx">02</p>
+          <h3>The Joker</h3>
+          <p>If you like reading with a Joker, leave one in when you shuffle. It plays the Fool here. In the outcome position, for example, it leaves the result open.</p>
+        </article>
+        <article>
+          <p class="idx">03</p>
+          <h3>Which way they’re looking</h3>
+          <p>A figure looking toward the center may be taking an interest. One looking away may already be leaving. Use this when the drawing on your deck gives you a clear direction.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer><a href="/cartomancy#top">Return to index</a></footer>
+  </div>
+</article>
