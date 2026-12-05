@@ -124,3 +124,13 @@ footer a { text-decoration: underline; text-underline-offset: .4em; }
   .solo p { grid-column: 2; }
   footer { align-items: baseline; flex-direction: column; }
 }
+.field-notes > p, .field-notes details, .field-notes dl { max-width: 72ch; }
+.field-notes h3 { margin-top: 2rem; }
+.field-notes p, .field-notes ol, .field-notes ul { margin: .7rem 0 1rem; }
+.field-notes details { padding: .75rem 0; border-bottom: 1px dotted var(--rule); }
+.field-notes summary { cursor: pointer; color: var(--ember); font: 1rem/1.5 var(--display); }
+.field-notes ol, .field-notes ul { padding-left: 2rem; }
+.field-notes li + li { margin-top: .5rem; }
+.field-notes dt { color: var(--paper); font: bold 1rem/1.5 var(--display); }
+.field-notes dd { color: var(--muted); margin: .2rem 0 1rem; font: 1rem/1.58 var(--display); }
+.field-notes .calculation { color: var(--ember); }
