@@ -18,7 +18,7 @@ relationship between humanity and its machines.
 
 - [Lucent](https://lucent.earth/): Global audiovisual streams via WebGL.
 - [Xenith](https://xenith.ai/): Browser-native artificial intelligence.
-- [Orbit Chat](https://orbitchat.dev/): Decentralized communication via IPFS.
+- [Orbit Chat](https://cppshane.com/orbit-chat/): Decentralized communication via IPFS.
 
 ## External channels
 
