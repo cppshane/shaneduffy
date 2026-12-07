@@ -20,6 +20,7 @@ services:
             dockerfile: .docker/dev.dockerfile
         environment:
             NODE_ENV: development
+            API_ORIGIN: http://shaneduffy-api-service
         volumes:
             - /app/node_modules/
         ports:

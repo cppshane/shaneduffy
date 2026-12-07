@@ -82,6 +82,8 @@ class Camera implements CameraLike {
   near: number;
   far: number;
   aspect: number;
+  // Fraction of the window occupied by the original header framing, from the top.
+  topAnchor = 1;
 
   constructor(fov: number, near: number, far: number, aspect: number) {
     this.fov = fov;
@@ -106,6 +108,15 @@ class Camera implements CameraLike {
       this.near,
       this.far
     );
+    // Keep this framing against the top of the window. NDC y is scaled and
+    // shifted so the header view stays put and the canvas below it stays open.
+    const a = this.topAnchor > 0 ? this.topAnchor : 1;
+    const b = 1 - a;
+    const p = this.projMat;
+    p[1] = a * p[1] + b * p[3];
+    p[5] = a * p[5] + b * p[7];
+    p[9] = a * p[9] + b * p[11];
+    p[13] = a * p[13] + b * p[15];
     glm.mat4.multiply(this.viewProjMat, this.projMat, this.viewMat);
   }
 
@@ -207,6 +218,7 @@ export class ParticlesBackgroundComponent implements AfterViewInit, OnDestroy {
   private particleDim = 1024;
   private readonly cameraRadius = 1.6;
   private readonly pointSize = 1.75;
+  private anchorFraction = 1;
   private clock = new Clock();
   private camera: Camera | null = null;
   private cameraControls: CameraControls | null = null;
@@ -430,6 +442,7 @@ export class ParticlesBackgroundComponent implements AfterViewInit, OnDestroy {
     );
     this.cameraControls = new CameraControls(this.camera);
     this.cameraControls.radius = this.cameraRadius;
+    this.syncFrame(canvas);
 
     const particleProgram = this.compileProgram(gl, vs, fs);
     const particleComputeProgram = this.compileProgram(gl, compVs, compFs);
@@ -584,7 +597,23 @@ export class ParticlesBackgroundComponent implements AfterViewInit, OnDestroy {
     const h = Math.max(1, Math.floor(canvas.offsetHeight * dpr));
     canvas.width = w;
     canvas.height = h;
-    if (this.camera) this.camera.aspect = w / h;
+    this.syncFrame(canvas);
+  }
+
+  private syncFrame(canvas: HTMLCanvasElement): void {
+    const viewH = Math.max(1, canvas.offsetHeight);
+    const header = canvas.closest("#header-container") as HTMLElement | null;
+    const anchorH = header && header.clientHeight > 0 ? header.clientHeight : viewH;
+    this.anchorFraction = anchorH / viewH;
+    if (!this.camera) return;
+    this.camera.aspect = Math.max(1, canvas.offsetWidth) / anchorH;
+    this.camera.topAnchor = this.anchorFraction;
+  }
+
+  private windowVToFrame(v: number): number {
+    const span = this.anchorFraction;
+    if (span <= 0) return v;
+    return (v - (1 - span)) / span;
   }
 
   @HostListener("window:resize")
@@ -832,7 +861,10 @@ export class ParticlesBackgroundComponent implements AfterViewInit, OnDestroy {
 
     this.cameraControls.update();
     this.camera.update();
-    this.inputPos = this.camera.getPointOnTargetPlane(this.mouseX, this.mouseY);
+    this.inputPos = this.camera.getPointOnTargetPlane(
+      this.mouseX,
+      this.windowVToFrame(this.mouseY)
+    );
     this.shaders.particleCompute.uInputPosValue[0] = this.inputPos[0];
     this.shaders.particleCompute.uInputPosValue[1] = this.inputPos[1];
     this.shaders.particleCompute.uInputPosValue[2] = this.inputPos[2];

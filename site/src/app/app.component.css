@@ -5,6 +5,11 @@
   min-height: 100vh;
 }
 
+#main-content {
+  position: relative;
+  z-index: 1;
+}
+
 .site-shell::before {
   content: '';
   position: absolute;
