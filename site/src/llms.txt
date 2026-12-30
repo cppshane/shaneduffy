@@ -16,6 +16,8 @@ relationship between humanity and its machines.
 
 ## Deployed systems
 
+- [Volition](https://volition.today/): A weekly planner with optional Google Tasks sync.
+- [Wander](https://wander.study/): A Pomodoro timer with live views from around the world.
 - [Lucent](https://lucent.earth/): Global audiovisual streams via WebGL.
 - [Xenith](https://xenith.ai/): Browser-native artificial intelligence.
 - [Orbit Chat](https://cppshane.com/orbit-chat/): Decentralized communication via IPFS.
